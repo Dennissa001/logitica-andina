@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes - Logística Andina</title>
+</head>
+<body>
+
+    <h1>Reporte de envíos</h1>
+
+    <h2>Total de envíos: <span th:text="${total}"></span></h2>
+
+    <table border="1">
+        <tr>
+            <th>Estado</th>
+            <th>Cantidad</th>
+        </tr>
+
+        <tr>
+            <td>Pendiente</td>
+            <td th:text="${pendientes}"></td>
+        </tr>
+
+        <tr>
+            <td>En tránsito</td>
+            <td th:text="${transito}"></td>
+        </tr>
+
+        <tr>
+            <td>Entregado</td>
+            <td th:text="${entregados}"></td>
+        </tr>
+    </table>
+
+    <br>
+
+    <a href="/envios">Volver a envíos</a>
+
+</body>
+</html>

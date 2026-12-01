@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Logística Andina</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #1d3557;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 10px 5px 15px 0;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .reportes {
+            background-color: #198754;
+        }
+
+        .registrar {
+            background-color: #0d6efd;
+        }
+
+        .salir {
+            background-color: #dc3545;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #dbeafe;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>LOGÍSTICA ANDINA</h1>
+    <h2>Lista de envíos</h2>
+
+    <a href="/registrar" class="boton registrar">
+        Registrar nuevo envío
+    </a>
+
+    <a href="/reportes" class="boton reportes">
+        Ver reportes
+    </a>
+
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+        <button type="submit" class="salir">
+            Cerrar sesión
+        </button>
+    </form>
+
+    <br><br>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Destinatario</th>
+            <th>Dirección</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+
+        <tr th:each="envio : ${envios}">
+            <td th:text="${envio.id}"></td>
+            <td th:text="${envio.codigo}"></td>
+            <td th:text="${envio.destinatario}"></td>
+            <td th:text="${envio.direccionDestino}"></td>
+            <td th:text="${envio.estado}"></td>
+
+            <td>
+                <a th:href="@{/editar/{id}(id=${envio.id})}">Editar</a>
+
+                <a th:href="@{/eliminar/{id}(id=${envio.id})}">Eliminar</a>
+
+                <a th:href="@{/estado/{id}/{estado}(id=${envio.id},estado='En tránsito')}">
+                    En tránsito
+                </a>
+
+                <a th:href="@{/estado/{id}/{estado}(id=${envio.id},estado='Entregado')}">
+                    Entregado
+                </a>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

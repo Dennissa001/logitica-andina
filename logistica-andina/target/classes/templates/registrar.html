@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar envío</title>
+</head>
+<body>
+
+    <h1>Registrar envío</h1>
+
+    <form th:action="@{/guardar}" th:object="${envio}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Código:</label>
+        <input type="text" th:field="*{codigo}" required>
+        <br><br>
+
+        <label>Destinatario:</label>
+        <input type="text" th:field="*{destinatario}" required>
+        <br><br>
+
+        <label>Dirección de destino:</label>
+        <input type="text" th:field="*{direccionDestino}" required>
+        <br><br>
+
+        <label>Estado:</label>
+        <select th:field="*{estado}">
+            <option value="Pendiente">Pendiente</option>
+            <option value="En tránsito">En tránsito</option>
+            <option value="Entregado">Entregado</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Guardar envío</button>
+
+    </form>
+
+    <a href="/envios">Volver</a>
+
+</body>
+</html>

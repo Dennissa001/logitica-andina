@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Logística Andina</title>
+</head>
+<body>
+
+    <h1>Logística Andina</h1>
+    <h2>Iniciar sesión</h2>
+
+    <form th:action="@{/login}" method="post">
+
+        <label>Usuario:</label>
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        <label>Contraseña:</label>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button type="submit">Ingresar</button>
+
+    </form>
+
+    <p th:if="${param.error}" style="color:red;">
+        Usuario o contraseña incorrectos.
+    </p>
+
+    <p th:if="${param.logout}">
+        Has cerrado sesión.
+    </p>
+
+</body>
+</html>
